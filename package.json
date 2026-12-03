@@ -43,5 +43,9 @@
   "overrides": {
     "@types/bun": "catalog:"
   },
-  "packageManager": "bun@1.4.3"
+  "packageManager": "bun@1.4.3",
+  "patchedDependencies": {
+    "@clack/core@1.5.1": "patches/@clack%2Fcore@1.5.1.patch",
+    "@clack/prompts@1.8.1": "patches/@clack%2Fprompts@1.8.1.patch"
+  }
 }

@@ -29,7 +29,8 @@
   "files": [
     "dist",
     "bin",
-    "README.md"
+    "README.md",
+    "THIRD_PARTY_LICENSES"
   ],
   "type": "module",
   "main": "dist/index.js",
@@ -44,7 +45,6 @@
   "dependencies": {
     "@ai-sdk/google": "^4.0.60",
     "@ai-sdk/provider": "^4.0.9",
-    "@clack/prompts": "^1.8.1",
     "@trpc/server": "^11.16.0",
     "ai": "^7.0.88",
     "clipboardy": "^5.3.1",
@@ -60,6 +60,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",
+    "@clack/prompts": "1.8.1",
     "@types/node": "catalog:",
     "@types/semver": "catalog:",
     "bunup": "^0.16.31",

@@ -66,14 +66,13 @@
     },
     "packages/cli": {
       "name": "@snelusha/noto",
-      "version": "2.0.0-beta.17",
+      "version": "2.0.0-beta.18",
       "bin": {
         "noto": "dist/index.js",
       },
       "dependencies": {
         "@ai-sdk/google": "^4.0.60",
         "@ai-sdk/provider": "^4.0.9",
-        "@clack/prompts": "^1.8.1",
         "@trpc/server": "^11.16.0",
         "ai": "^7.0.88",
         "clipboardy": "^5.3.1",
@@ -89,6 +88,7 @@
       },
       "devDependencies": {
         "@biomejs/biome": "catalog:",
+        "@clack/prompts": "1.8.1",
         "@types/node": "catalog:",
         "@types/semver": "catalog:",
         "bunup": "^0.16.31",
@@ -96,6 +96,10 @@
         "vitest": "^4.1.5",
       },
     },
+  },
+  "patchedDependencies": {
+    "@clack/core@1.5.1": "patches/@clack%2Fcore@1.5.1.patch",
+    "@clack/prompts@1.8.1": "patches/@clack%2Fprompts@1.8.1.patch",
   },
   "overrides": {
     "@types/bun": "catalog:",

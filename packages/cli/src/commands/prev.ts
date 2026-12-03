@@ -54,6 +54,7 @@ export const prev = gitProcedure
       }
 
       const editedMessage = await p.multiline({
+        submitOnEnter: true,
         message: "edit the last generated commit message",
         initialValue: lastGeneratedMessage,
         placeholder: lastGeneratedMessage,
