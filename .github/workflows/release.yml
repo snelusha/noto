@@ -86,9 +86,7 @@ jobs:
           echo "tarball=$tarball" >> "$GITHUB_OUTPUT"
 
       - name: Publish to npm
-        run: npm publish "${{ steps.pack.outputs.tarball }}" --provenance --access public --tag "${{ steps.determine_npm_tag.outputs.npm_tag }}"
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish "${{ steps.pack.outputs.tarball }}" --access public --tag "${{ steps.determine_npm_tag.outputs.npm_tag }}"
 
   homebrew:
     runs-on: ubuntu-latest
