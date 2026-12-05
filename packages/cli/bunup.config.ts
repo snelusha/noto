@@ -8,7 +8,6 @@ export default defineConfig({
   entry: ["src/index.ts"],
   minify: true,
   banner: "#!/usr/bin/env node",
-  noExternal: ["@clack/prompts", "@clack/core"],
   footer: "// Made by a human on earth!",
   env: {
     NODE_ENV: "production",

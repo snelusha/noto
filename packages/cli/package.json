@@ -29,8 +29,7 @@
   "files": [
     "dist",
     "bin",
-    "README.md",
-    "THIRD_PARTY_LICENSES"
+    "README.md"
   ],
   "type": "module",
   "main": "dist/index.js",
@@ -56,11 +55,11 @@
     "superjson": "^2.2.6",
     "tinyexec": "^1.1.1",
     "trpc-cli": "^0.12.4",
+    "tui": "0.2.1",
     "zod": "catalog:"
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",
-    "@clack/prompts": "1.8.1",
     "@types/node": "catalog:",
     "@types/semver": "catalog:",
     "bunup": "^0.16.31",

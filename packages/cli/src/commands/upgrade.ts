@@ -2,7 +2,7 @@ import { spawn } from "node:child_process";
 
 import { z } from "zod";
 
-import * as p from "@clack/prompts";
+import * as p from "~/utils/ui";
 import color from "picocolors";
 import semver from "semver";
 
@@ -50,23 +50,42 @@ async function getUpdateCommand(
 }
 
 async function performUpgrade(updateCommand: string): Promise<void> {
+  const isWindows = process.platform === "win32";
   const updateProcess = spawn(updateCommand, {
     stdio: "pipe",
     shell: true,
+    detached: !isWindows,
   });
 
-  const spin = p.spinner();
+  let canceled = false;
+  const cancel = () => {
+    canceled = true;
+    if (isWindows) spawn("taskkill", ["/pid", String(updateProcess.pid), "/t", "/f"]);
+    else if (updateProcess.pid) {
+      try {
+        process.kill(-updateProcess.pid, "SIGINT");
+      } catch {}
+    }
+  };
+  process.once("SIGINT", cancel);
+
+  const spin = p.spinner({ onCancel: cancel });
   spin.start("upgrading noto");
   try {
     await new Promise<void>((resolve, reject) => {
       updateProcess.on("error", reject);
       updateProcess.on("close", (code) => {
+        process.off("SIGINT", cancel);
         if (code === 0) resolve();
         else reject();
       });
     });
     spin.stop(color.green("noto has been updated successfully!"));
   } catch {
+    if (canceled) {
+      spin.error("Canceled");
+      return await exit(130, false);
+    }
     p.log.error(
       `automatic update failed. please try updating manually by running: ${updateCommand}`,
     );

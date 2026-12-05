@@ -3,7 +3,7 @@ import path from "node:path";
 
 import { z } from "zod";
 
-import * as p from "@clack/prompts";
+import * as p from "~/utils/ui";
 import color from "picocolors";
 
 import dedent from "dedent";
