@@ -141,7 +141,7 @@ export function text(options: TextOptions): Promise<string | Cancel> {
       lines.text({
         message: options.message,
         placeholder: options.placeholder,
-        defaultValue: options.defaultValue,
+        defaultValue: options.defaultValue ?? options.initialValue,
       }),
     );
   }
@@ -189,7 +189,7 @@ export function multiline(options: MultilineOptions): Promise<string | Cancel> {
       lines.text({
         message: options.message,
         placeholder: options.placeholder,
-        defaultValue: options.defaultValue,
+        defaultValue: options.defaultValue ?? options.initialValue,
       }),
     );
   }
@@ -327,14 +327,18 @@ export function select<T extends string>(options: SelectOptions<T>): Promise<T |
   return ask<T>(2 + shown + 3, (finish) => ({
     view: (frame) => {
       const y = drawHeading(frame, options.message);
-      if (cursor < offset) offset = cursor;
-      if (cursor >= offset + shown) offset = cursor - shown + 1;
+      const margin = items.length > shown && shown >= 3 ? 1 : 0;
+      if (cursor - offset < margin) offset = cursor - margin;
+      if (cursor - offset > shown - 1 - margin) offset = cursor - shown + 1 + margin;
+      offset = Math.max(0, Math.min(offset, items.length - shown));
       for (let row = 0; row < shown; row++) {
         const index = offset + row;
         const item = items[index];
         if (!item) break;
         draw(frame, 0, y + row, S_BAR, CYAN);
-        const more = (row === 0 && offset > 0) || (row === shown - 1 && index < items.length - 1);
+        const more =
+          margin > 0 &&
+          ((row === 0 && offset > 0) || (row === shown - 1 && index < items.length - 1));
         if (more) {
           draw(frame, 3, y + row, "...", DIM);
           continue;
@@ -382,7 +386,7 @@ export function select<T extends string>(options: SelectOptions<T>): Promise<T |
   }));
 }
 
-export function spinner() {
+export function spinner(options: { onCancel?: () => void } = {}) {
   let label = "";
   let running = false;
   let app: ReturnType<typeof runApp> | null = null;
@@ -413,10 +417,13 @@ export function spinner() {
           draw(frame, x + 2, 0, `${plain(label)}${dots}`);
         },
         keys: (key) => {
-          if (matchesShortcut(key, "ctrl+c")) {
-            end(color.red(S_STEP_CANCEL), "Canceled");
-            process.exit(130);
+          if (!matchesShortcut(key, "ctrl+c")) return true;
+          if (options.onCancel) {
+            options.onCancel();
+            return true;
           }
+          end(color.red(S_STEP_CANCEL), "Canceled");
+          process.exit(130);
           return true;
         },
       });
