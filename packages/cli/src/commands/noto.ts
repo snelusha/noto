@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import * as p from "@clack/prompts";
+import * as p from "~/utils/ui";
 import color from "picocolors";
 
 import clipboard from "clipboardy";
@@ -135,7 +135,6 @@ export const noto = authedGitProcedure
       spin.stop(color.white(message));
 
       const editedMessage = await p.multiline({
-        submitOnEnter: true,
         message: "edit the generated commit message",
         initialValue: message,
         placeholder: message,
