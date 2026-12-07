@@ -268,6 +268,10 @@ export function confirm(options: ConfirmOptions): Promise<boolean | Cancel> {
         value = !value;
         return true;
       }
+      if (letter === "q") {
+        finish(CANCEL_SYMBOL);
+        return true;
+      }
       if (letter === "y" || letter === "n") {
         value = letter === "y";
         finish(value);
@@ -316,7 +320,7 @@ export function select<T extends string>(options: SelectOptions<T>): Promise<T |
     );
   }
 
-  const fits = Math.max(5, (process.stdout.rows || 24) - 7);
+  const fits = Math.max(5, (process.stdout.rows || 24) - 5);
   const shown = Math.max(1, Math.min(items.length, options.maxItems ?? Infinity, fits));
   let cursor = Math.max(
     0,
@@ -324,7 +328,7 @@ export function select<T extends string>(options: SelectOptions<T>): Promise<T |
   );
   let offset = 0;
 
-  return ask<T>(2 + shown + 3, (finish) => ({
+  return ask<T>(2 + shown + 1, (finish) => ({
     view: (frame) => {
       const y = drawHeading(frame, options.message);
       const margin = items.length > shown && shown >= 3 ? 1 : 0;
@@ -349,17 +353,14 @@ export function select<T extends string>(options: SelectOptions<T>): Promise<T |
         x = draw(frame, x, y + row, labelOf(item), on ? undefined : DIM);
         if (on && item.hint) draw(frame, x + 1, y + row, `(${item.hint})`, DIM);
       }
-      const footer = y + shown + 1;
-      draw(frame, 0, y + shown, S_BAR, CYAN);
-      let x = draw(frame, 0, footer, S_BAR, CYAN) + 2;
-      x = draw(frame, x, footer, "↑/↓", DIM);
-      x = draw(frame, x, footer, " to navigate • ");
-      x = draw(frame, x, footer, "Enter:", DIM);
-      draw(frame, x, footer, " confirm");
-      draw(frame, 0, footer + 1, S_BAR_END, CYAN);
+      draw(frame, 0, y + shown, S_BAR_END, CYAN);
     },
     keys: (key) => {
       const letter = key.name === "char" && !key.ctrl && !key.alt ? key.text : "";
+      if (letter === "q" || letter === "Q") {
+        finish(CANCEL_SYMBOL);
+        return true;
+      }
       if (key.name === "up" || key.name === "left" || letter === "k" || letter === "h") {
         cursor = (cursor - 1 + items.length) % items.length;
         return true;
