@@ -46,25 +46,25 @@
     "@biomejs/biome": "catalog:",
     "@types/node": "catalog:",
     "@types/semver": "catalog:",
-    "bunup": "^0.16.11",
+    "bunup": "^0.16.32",
     "typescript": "catalog:",
-    "vitest": "^4.0.16"
+    "vitest": "^4.1.12"
   },
   "dependencies": {
-    "@ai-sdk/google": "^3.0.1",
-    "@ai-sdk/provider": "^3.0.0",
+    "@ai-sdk/google": "^3.0.152",
+    "@ai-sdk/provider": "^3.0.19",
     "@clack/prompts": "^0.11.0",
-    "@trpc/server": "^11.8.1",
-    "ai": "^6.0.3",
-    "clipboardy": "^5.0.2",
-    "dedent": "^1.7.1",
+    "@trpc/server": "^11.36.7",
+    "ai": "^6.0.343",
+    "clipboardy": "^5.3.2",
+    "dedent": "^1.7.2",
     "latest-version": "^9.0.0",
     "picocolors": "^1.1.1",
     "semver": "catalog:",
-    "simple-git": "^3.30.0",
-    "superjson": "^2.2.6",
-    "tinyexec": "^1.0.2",
-    "trpc-cli": "^0.12.1",
+    "simple-git": "^4.2.1",
+    "superjson": "^2.2.7",
+    "tinyexec": "^1.5.1",
+    "trpc-cli": "^0.12.4",
     "zod": "catalog:"
   }
 }
