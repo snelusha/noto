@@ -13,8 +13,11 @@ import { useHotkeys } from "react-hotkeys-hook";
 import { AsideLink } from "~/components/aside-link";
 
 import { config } from "~/config";
+import { docsHref } from "~/config/docs-channels";
 
 import { cn } from "~/styles/utils";
+
+import type { DocsChannel } from "~/config/docs-channels";
 
 export interface NavbarMobileContextProps {
   isOpen: boolean;
@@ -57,20 +60,34 @@ export function NavbarMobileButton() {
   );
 }
 
-function getDefaultOpenSections(pathname: string): Set<number> {
-  const defaultValue = config.docs.contents.findIndex((content) =>
+function getDefaultOpenSections(
+  pathname: string,
+  contents: typeof config.docs.contents,
+): Set<number> {
+  const defaultValue = contents.findIndex((content) =>
     content.list.some((item) => item.href === pathname),
   );
   return defaultValue === -1 ? new Set() : new Set([defaultValue]);
 }
 
-export function NavbarMobile() {
+export function NavbarMobile({ channel }: { channel: DocsChannel }) {
   const pathname = usePathname();
+  const contents = React.useMemo(
+    () =>
+      config.docs.contents.map((content) => ({
+        ...content,
+        list: content.list.map((item) => ({
+          ...item,
+          href: docsHref(channel, item.href.replace(/^\/docs\//, "")),
+        })),
+      })),
+    [channel],
+  );
 
   const { isOpen, toggle } = useNavbarMobile();
 
   const [openSections, setOpenSections] = React.useState<Set<number>>(() =>
-    getDefaultOpenSections(pathname),
+    getDefaultOpenSections(pathname, contents),
   );
 
   const toggleSection = (index: number) =>
@@ -99,7 +116,7 @@ export function NavbarMobile() {
       >
         <MotionConfig transition={{ duration: 0.4, type: "spring", bounce: 0 }}>
           <div className="flex flex-col divide-y">
-            {config.docs.contents.map((content, index) => (
+            {contents.map((content, index) => (
               <div key={content.title} className="px-6 py-4">
                 <button
                   className="flex w-full items-center text-start hover:underline"

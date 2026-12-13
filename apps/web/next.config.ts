@@ -15,6 +15,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/docs/beta",
+        destination: "/docs/beta/introduction",
+        permanent: true,
+      },
+      {
         source: "/gh",
         destination: "https://github.com/snelusha/noto",
         permanent: true,

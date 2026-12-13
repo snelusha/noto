@@ -11,6 +11,7 @@ import rehypeSlug from "rehype-slug";
 import rehypePrettyCode from "rehype-pretty-code";
 
 import { transformers } from "~/lib/transformers";
+import type { DocsChannel } from "~/config/docs-channels";
 
 import type { Options as MDXOptions } from "@content-collections/mdx";
 import type { TocItem, FlexibleTocOptions } from "remark-flexible-toc";
@@ -29,9 +30,13 @@ const docs = defineCollection({
   }),
   transform: async (doc, { cache }) => {
     const filePath = doc._meta.filePath.replace(/\.mdx?$/, "");
-    const slugs = filePath.split("/").filter(Boolean);
+    const fileSlugs = filePath.split("/").filter(Boolean);
+    const channel: DocsChannel = fileSlugs[0] === "stable" ? "stable" : "beta";
+    const slugs = fileSlugs.slice(1);
+    const content =
+      channel === "beta" ? doc.content.replaceAll("](/docs/", "](/docs/beta/") : doc.content;
 
-    const { mdx, toc } = await cache(doc.content, async () => {
+    const { mdx, toc } = await cache(content, async () => {
       let toc: TOCItem[] = [];
 
       const mdxOptions = {
@@ -69,7 +74,7 @@ const docs = defineCollection({
         {
           cache: (input, compute) => Promise.resolve(compute(input)),
         },
-        doc,
+        { ...doc, content },
         mdxOptions,
       );
 
@@ -84,6 +89,7 @@ const docs = defineCollection({
       mdx,
       toc,
       slugs,
+      channel,
     };
   },
 });
