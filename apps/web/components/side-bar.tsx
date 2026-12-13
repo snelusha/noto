@@ -12,16 +12,30 @@ import { ArrowDown01Icon } from "@hugeicons/core-free-icons";
 import { AsideLink } from "~/components/aside-link";
 
 import { config } from "~/config";
+import { docsHref } from "~/config/docs-channels";
 
-export function Sidebar() {
+import type { DocsChannel } from "~/config/docs-channels";
+
+export function Sidebar({ channel }: { channel: DocsChannel }) {
   const pathname = usePathname();
+  const contents = React.useMemo(
+    () =>
+      config.docs.contents.map((content) => ({
+        ...content,
+        list: content.list.map((item) => ({
+          ...item,
+          href: docsHref(channel, item.href.replace(/^\/docs\//, "")),
+        })),
+      })),
+    [channel],
+  );
 
   const getDefaultValue = React.useCallback(() => {
-    const defaultValue = config.docs.contents.findIndex((content) =>
+    const defaultValue = contents.findIndex((content) =>
       content.list.some((item) => item.href === pathname),
     );
     return defaultValue === -1 ? 0 : defaultValue;
-  }, [pathname]);
+  }, [contents, pathname]);
 
   const [currentOpen, setCurrentOpen] = React.useState<number>(() => getDefaultValue());
 
@@ -30,7 +44,7 @@ export function Sidebar() {
       <aside className="absolute top-16 hidden h-dvh shrink-0 flex-col justify-between overflow-y-auto border-r pb-2 md:flex md:w-[268px] md:transition-all lg:w-[286px]">
         <MotionConfig transition={{ duration: 0.4, type: "spring", bounce: 0 }}>
           <div className="flex flex-col">
-            {config.docs.contents.map((content, index) => (
+            {contents.map((content, index) => (
               <div key={content.title}>
                 <button
                   className="flex w-full items-center gap-2 border-b px-5 py-2.5 text-start hover:underline"
