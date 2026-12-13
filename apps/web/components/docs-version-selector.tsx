@@ -29,7 +29,7 @@ export function DocsVersionSelector({
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 flex items-center gap-1 rounded-sm text-sm transition-colors outline-none focus-visible:ring-[3px]">
+      <DropdownMenuTrigger className="text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 flex items-center gap-1 text-sm transition-colors outline-none focus-visible:ring-[3px]">
         <span>v{current.version}</span>
         <HugeiconsIcon className="size-3.5" icon={ArrowDown01Icon} strokeWidth={1.5} />
       </DropdownMenuTrigger>
@@ -40,7 +40,7 @@ export function DocsVersionSelector({
 
           return (
             <DropdownMenuItem key={key} asChild>
-              <Link className="flex w-full items-center gap-2" href={docsHref(key, pagePath)}>
+              <Link className="flex w-full items-center gap-1.5" href={docsHref(key, pagePath)}>
                 <HugeiconsIcon
                   className={active ? "size-4" : "size-4 opacity-0"}
                   icon={Tick02Icon}

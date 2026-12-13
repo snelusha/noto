@@ -21,11 +21,13 @@ export function Navbar({ channel, pageSlug }: { channel: DocsChannel; pageSlug: 
           </Link>
         </div>
         <div className="relative flex w-full items-center justify-end px-6 md:col-span-10">
-          <DocsVersionSelector channel={channel} pageSlug={pageSlug} />
+          <div className="hidden md:block">
+            <DocsVersionSelector channel={channel} pageSlug={pageSlug} />
+          </div>
           <NavbarMobileButton />
         </div>
       </nav>
-      <NavbarMobile channel={channel} />
+      <NavbarMobile channel={channel} pageSlug={pageSlug} />
     </div>
   );
 }

@@ -2,6 +2,8 @@
 
 import * as React from "react";
 
+import Link from "next/link";
+
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -13,7 +15,7 @@ import { useHotkeys } from "react-hotkeys-hook";
 import { AsideLink } from "~/components/aside-link";
 
 import { config } from "~/config";
-import { docsHref } from "~/config/docs-channels";
+import { docsChannels, docsHref } from "~/config/docs-channels";
 
 import { cn } from "~/styles/utils";
 
@@ -70,8 +72,9 @@ function getDefaultOpenSections(
   return defaultValue === -1 ? new Set() : new Set([defaultValue]);
 }
 
-export function NavbarMobile({ channel }: { channel: DocsChannel }) {
+export function NavbarMobile({ channel, pageSlug }: { channel: DocsChannel; pageSlug: string[] }) {
   const pathname = usePathname();
+  const pagePath = pageSlug.join("/") || "introduction";
   const contents = React.useMemo(
     () =>
       config.docs.contents.map((content) => ({
@@ -116,6 +119,27 @@ export function NavbarMobile({ channel }: { channel: DocsChannel }) {
       >
         <MotionConfig transition={{ duration: 0.4, type: "spring", bounce: 0 }}>
           <div className="flex flex-col divide-y">
+            <div className="flex items-center justify-between px-6 py-4">
+              <div className="flex gap-2 text-sm">
+                <Link
+                  className={channel === "stable" ? "text-foreground" : "text-muted-foreground"}
+                  href={docsHref("stable", pagePath)}
+                  onClick={toggle}
+                >
+                  [stable]
+                </Link>
+                <Link
+                  className={channel === "beta" ? "text-foreground" : "text-muted-foreground"}
+                  href={docsHref("beta", pagePath)}
+                  onClick={toggle}
+                >
+                  [beta]
+                </Link>
+              </div>
+              <span className="text-muted-foreground text-sm">
+                v{docsChannels[channel].version}
+              </span>
+            </div>
             {contents.map((content, index) => (
               <div key={content.title} className="px-6 py-4">
                 <button
